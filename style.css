@@ -1,0 +1,63 @@
+
+.cards{
+    height:250px;
+    width:450px;
+    background:linear-gradient(#f8f8f8, #fff);
+    overflow:hidden;
+    box-shadow: 0 8px 16px -8px grey;
+    border-radius:6px;
+    position:relative;
+
+
+}
+
+.cards .left-info img{
+    height:150px;
+    width:auto;
+}
+.cards .left-info {
+    float:left;
+    width:150px;
+    height:100%;
+    background-color:rgb(85, 156, 100);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:space-evenly;
+}
+
+.cards .right-info {
+    width: calc(100% - 150px);
+    height: 100%;
+    float: right;
+}
+
+#user1label, #user1points {
+    color:white;
+    text-align:center;
+    text-transform:uppercase;
+    background: rgba(81, 53, 139, 0.25);
+    padding: 5px 10px;
+    border-radius:100px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap; /* this is to make sure we dont wrap the text*/
+    }
+
+    .cards .right-info header h2{
+        text-align:center;
+
+    }
+
+    #user-description{
+        padding:0px 10px;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size:16px;
+
+    }
+
+    .cards .right-info .linkedinlink{
+        position:absolute;
+        bottom: 10px;
+        right: 10px;
+    }
