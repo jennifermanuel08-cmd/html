@@ -1,7 +1,7 @@
 
 .cards{
     height:250px;
-    width:450px;
+    width:calc(50% - 10px);
     background:linear-gradient(#f8f8f8, #fff);
     overflow:hidden;
     box-shadow: 0 8px 16px -8px grey;
@@ -60,4 +60,11 @@
         position:absolute;
         bottom: 10px;
         right: 10px;
+    }
+
+    .wholecontainer{
+        display:flex;
+        flex-wrap:wrap;
+        gap:20px;
+    
     }
