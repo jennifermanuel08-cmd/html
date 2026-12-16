@@ -1,6 +1,6 @@
 
 .cards{
-    height:250px;
+    height:350px;
     width:calc(50% - 10px);
     background:linear-gradient(#f8f8f8, #fff);
     overflow:hidden;
@@ -67,4 +67,9 @@
         flex-wrap:wrap;
         gap:20px;
     
+    }
+
+    .flex-wrap{
+        margin:0;
+        padding:0;
     }
