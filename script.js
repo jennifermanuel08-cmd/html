@@ -54,8 +54,10 @@ console.log(allUser);
 //append user card to the dom
 //(level, imageURL, points, name, description, color, linkedInURL)
 function addUserCardToDom(user){
-    const cardContainer = document.getElementById('cont');
-    cardContainer.innerHTML +=`
+    //const cardContainer = document.getElementById('cont');
+    const $cardContainer = $("#cont");
+    //cardContainer.innerHTML +=`
+    $cardContainer.append(`
     <div class="cards">
         
         <section class = "left-info" style="background-color:${user.color}">
@@ -79,14 +81,14 @@ function addUserCardToDom(user){
                 </a>
             </section>
         </section>
-    </div>`
+    </div>`)
 }
 
 //clear container and render all users 
 function renderUsersToDom(userList){
     //clear first so we dont duplicate cards when re-rendering
-    document.getElementById("cont").innerHTML = "";
-
+    // document.getElementById("cont").innerHTML = "";
+    $("#cont").empty();
     for (const user of userList){
         addUserCardToDom(user);
     }
@@ -98,20 +100,23 @@ function incrementPoints(name){
 
     const user = allUser.find((user) => user.name === name);
     user.points+=1;
-    document.getElementById(`userpoints-${user.name}`).textContent = `${user.points}`
+    //document.getElementById(`userpoints-${user.name}`).textContent = `${user.points}`
+    $(`#userpoints-${user.name}`).text(`${user.points}`)
 }
 
 function decrementPoints(name){
     const user = allUser.find((user) => user.name === name);
     user.points-=1;
-    document.getElementById(`userpoints-${user.name}`).textContent = `${user.points}`
+    //document.getElementById(`userpoints-${user.name}`).textContent = `${user.points}`
+     $(`#userpoints-${user.name}`).text(`${user.points}`)
 }
 
 function sortUsers(value){
-    const property = document.getElementById("sortBy").value;
+    //const property = document.getElementById("sortBy").value;
+    const $property=$("#sortBy").val()
     allUser.sort((a,b)=>{
-        if (a[property]> b[property]) return 1;
-        if (a[property]< b[property]) return -1;
+        if (a[$property]> b[$property]) return 1;
+        if (a[$property]< b[$property]) return -1;
         return 0
     })
     renderUsersToDom(allUser)
